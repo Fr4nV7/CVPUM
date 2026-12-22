@@ -112,7 +112,7 @@ export const Step3Experience: React.FC<Step3Props> = ({ data, onChange }) => {
                   />
                 </div>
                 <div>
-                  <label className="block font-bold mb-1">Mes inicio (opc.)</label>
+                  <label className="block font-bold mb-1">Mes inicio</label>
                   <input
                     type="text"
                     value={exp.startMonth || ''}
@@ -134,7 +134,7 @@ export const Step3Experience: React.FC<Step3Props> = ({ data, onChange }) => {
                   />
                 </div>
                 <div>
-                  <label className="block font-bold mb-1">Mes fin (opc.)</label>
+                  <label className="block font-bold mb-1">Mes fin</label>
                   <input
                     type="text"
                     disabled={exp.isCurrent}
@@ -191,7 +191,7 @@ export const Step3Experience: React.FC<Step3Props> = ({ data, onChange }) => {
               </div>
 
               <div>
-                <label className="block font-bold mb-1">Otra tarea extra (opcional)</label>
+                <label className="block font-bold mb-1">Otra tarea extra</label>
                 <input
                   type="text"
                   value={exp.extraTask}

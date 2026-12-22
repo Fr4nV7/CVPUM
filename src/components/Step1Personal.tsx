@@ -84,7 +84,7 @@ export const Step1Personal: React.FC<Step1Props> = ({ data, onChange }) => {
 
       <div>
         <label htmlFor="email" className="block font-bold mb-1">
-          Email (opcional)
+          Email
         </label>
         <input
           id="email"
@@ -102,7 +102,7 @@ export const Step1Personal: React.FC<Step1Props> = ({ data, onChange }) => {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label htmlFor="ageOrBirth" className="block font-bold mb-1">
-            Edad o fecha nac. (opcional)
+            Edad o fecha nac.
           </label>
           <input
             id="ageOrBirth"
@@ -115,7 +115,7 @@ export const Step1Personal: React.FC<Step1Props> = ({ data, onChange }) => {
         </div>
         <div>
           <label htmlFor="dniOrCuil" className="block font-bold mb-1">
-            DNI o CUIL (opcional)
+            DNI o CUIL
           </label>
           <input
             id="dniOrCuil"
@@ -131,7 +131,7 @@ export const Step1Personal: React.FC<Step1Props> = ({ data, onChange }) => {
 
       <div>
         <label htmlFor="linkedinOrPortfolio" className="block font-bold mb-1">
-          LinkedIn o Portfolio (opcional)
+          LinkedIn o Portfolio
         </label>
         <input
           id="linkedinOrPortfolio"
@@ -145,7 +145,7 @@ export const Step1Personal: React.FC<Step1Props> = ({ data, onChange }) => {
 
       {/* Foto de perfil con recorte 1:1 */}
       <div className="border-2 border-black rounded-lg p-4">
-        <p className="font-bold mb-1">Foto de perfil (opcional)</p>
+        <p className="font-bold mb-1">Foto de perfil</p>
         <p className="text-base font-semibold mb-3">
           De frente, fondo liso, buena luz.
         </p>

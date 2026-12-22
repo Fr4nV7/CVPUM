@@ -141,7 +141,7 @@ export const Step5ValueRescue: React.FC<Step5Props> = ({ data, onChange }) => {
       />
 
       <div className="border-2 border-black rounded-lg p-4">
-        <p className="font-bold mb-2">¿Usás herramientas digitales? (opcional)</p>
+        <p className="font-bold mb-2">¿Usás herramientas digitales?</p>
         <div className="flex flex-wrap gap-2">
           {DIGITAL_TOOLS_OPTIONS.map((tool) => {
             const selected = data.digitalTools.includes(tool);
@@ -165,7 +165,7 @@ export const Step5ValueRescue: React.FC<Step5Props> = ({ data, onChange }) => {
       <div className="border-2 border-black rounded-lg p-4 space-y-4">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <p className="font-extrabold">Referencias comprobables (opcional)</p>
+            <p className="font-extrabold">Referencias comprobables</p>
             <p className="text-sm">Personas que puedan recomendar tu trabajo (ex encargado, cliente).</p>
           </div>
           <button

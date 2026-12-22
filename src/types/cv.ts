@@ -61,6 +61,7 @@ export interface CVData {
   customRubro: string;
   targetRole: string;
   strengths: string[];
+  customProfile: string;
 
   // Paso 3: Experiencia Laboral
   noFormalExperience: boolean;
@@ -101,6 +102,7 @@ export const INITIAL_CV_DATA: CVData = {
   customRubro: '',
   targetRole: '',
   strengths: [],
+  customProfile: '',
   noFormalExperience: false,
   experiences: [],
   educationLevel: 'Secundario',

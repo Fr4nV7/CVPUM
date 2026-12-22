@@ -79,7 +79,7 @@ export const Step4Education: React.FC<Step4Props> = ({ data, onChange }) => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
           <div>
             <label htmlFor="educationInstitution" className="block font-bold mb-1">
-              Escuela o institución (opcional)
+              Escuela o institución
             </label>
             <input
               id="educationInstitution"
@@ -92,7 +92,7 @@ export const Step4Education: React.FC<Step4Props> = ({ data, onChange }) => {
           </div>
           <div>
             <label htmlFor="educationYear" className="block font-bold mb-1">
-              Año de egreso o cursado (opcional)
+              Año de egreso o cursado
             </label>
             <input
               id="educationYear"
@@ -109,7 +109,7 @@ export const Step4Education: React.FC<Step4Props> = ({ data, onChange }) => {
 
       <div className="space-y-4 pt-2 border-t-2 border-black">
         <div>
-          <h2 className="font-extrabold text-lg">Cursos de oficios o capacitaciones (opcional)</h2>
+          <h2 className="font-extrabold text-lg">Cursos de oficios o capacitaciones</h2>
           <p className="text-base">Ej: CCT, talleres municipales, cursos cortos.</p>
         </div>
 
@@ -159,62 +159,122 @@ export const Step4Education: React.FC<Step4Props> = ({ data, onChange }) => {
 
       <div className="space-y-4 pt-2 border-t-2 border-black">
         <div>
-          <h2 className="font-extrabold text-lg">Idiomas (opcional)</h2>
+          <h2 className="font-extrabold text-lg">Idiomas</h2>
           <p className="text-base">Ej: Español nativo, Inglés básico, Portugués.</p>
         </div>
 
-        {data.languages.map((lang, idx) => (
-          <div key={lang.id} className="border-2 border-black rounded-lg p-4 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="font-bold">Idioma #{idx + 1}</span>
-              <button
-                type="button"
-                onClick={() =>
-                  onChange({
-                    languages: data.languages.filter((item) => item.id !== lang.id),
-                  })
-                }
-                className="px-3 py-1 border-2 border-black rounded-lg font-bold text-base"
-              >
-                Quitar
-              </button>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block font-bold mb-1">Idioma</label>
-                <input
-                  type="text"
-                  value={lang.language}
-                  onChange={(e) =>
+        {data.languages.map((lang, idx) => {
+          const isPreset = lang.language === 'Inglés' || lang.language === 'Portugués';
+          const isOther = !isPreset && lang.language !== '';
+          return (
+            <div key={lang.id} className="border-2 border-black rounded-lg p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="font-bold">Idioma #{idx + 1}</span>
+                <button
+                  type="button"
+                  onClick={() =>
                     onChange({
-                      languages: data.languages.map((item) =>
-                        item.id === lang.id ? { ...item, language: e.target.value } : item
-                      ),
+                      languages: data.languages.filter((item) => item.id !== lang.id),
                     })
                   }
-                  placeholder="Ej: Inglés"
-                  className="w-full min-h-[52px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black"
-                />
+                  className="px-3 py-1 border-2 border-black rounded-lg font-bold text-base"
+                >
+                  Quitar
+                </button>
               </div>
+
               <div>
-                <label className="block font-bold mb-1">Nivel</label>
-                <input
-                  type="text"
-                  value={lang.level}
-                  onChange={(e) =>
-                    onChange({
-                      languages: data.languages.map((item) =>
-                        item.id === lang.id ? { ...item, level: e.target.value } : item
-                      ),
-                    })
-                  }
-                  placeholder="Ej: Básico / Intermedio / Nativo"
-                  className="w-full min-h-[52px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black"
-                />
+                <label className="block font-bold mb-1.5">Idioma</label>
+                <div className="flex flex-wrap gap-2">
+                  {['Inglés', 'Portugués'].map((preset) => {
+                    const selected = lang.language === preset;
+                    return (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() =>
+                          onChange({
+                            languages: data.languages.map((item) =>
+                              item.id === lang.id ? { ...item, language: preset } : item
+                            ),
+                          })
+                        }
+                        className={`min-h-[44px] px-4 py-2 font-bold border-2 border-black rounded-lg ${
+                          selected ? 'bg-black text-white' : 'bg-white text-black'
+                        }`}
+                      >
+                        {selected ? '✓ ' : ''}
+                        {preset}
+                      </button>
+                    );
+                  })}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onChange({
+                        languages: data.languages.map((item) =>
+                          item.id === lang.id
+                            ? { ...item, language: isOther ? item.language : 'Otro' }
+                            : item
+                        ),
+                      })
+                    }
+                    className={`min-h-[44px] px-4 py-2 font-bold border-2 border-black rounded-lg ${
+                      isOther ? 'bg-black text-white' : 'bg-white text-black'
+                    }`}
+                  >
+                    {isOther ? '✓ ' : ''}
+                    Otro
+                  </button>
+                </div>
+
+                {isOther && (
+                  <input
+                    type="text"
+                    value={lang.language === 'Otro' ? '' : lang.language}
+                    onChange={(e) =>
+                      onChange({
+                        languages: data.languages.map((item) =>
+                          item.id === lang.id ? { ...item, language: e.target.value || 'Otro' } : item
+                        ),
+                      })
+                    }
+                    placeholder="Escribí el idioma (ej: Italiano, Francés)"
+                    className="mt-2 w-full min-h-[48px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black"
+                  />
+                )}
+              </div>
+
+              <div>
+                <label className="block font-bold mb-1.5">Nivel</label>
+                <div className="flex flex-wrap gap-2">
+                  {['Básico', 'Intermedio', 'Avanzado', 'Nativo'].map((lvl) => {
+                    const selected = lang.level === lvl;
+                    return (
+                      <button
+                        key={lvl}
+                        type="button"
+                        onClick={() =>
+                          onChange({
+                            languages: data.languages.map((item) =>
+                              item.id === lang.id ? { ...item, level: lvl } : item
+                            ),
+                          })
+                        }
+                        className={`min-h-[44px] px-3 py-2 font-bold border-2 border-black rounded-lg ${
+                          selected ? 'bg-black text-white' : 'bg-white text-black'
+                        }`}
+                      >
+                        {selected ? '✓ ' : ''}
+                        {lvl}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
 
         <button
           type="button"

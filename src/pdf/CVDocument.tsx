@@ -439,7 +439,9 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
 
         <Section title="PERFIL PROFESIONAL">
           <View style={styles.profileBox}>
-            <Text style={styles.paragraph}>{generateProfileSummary(data)}</Text>
+            <Text style={styles.paragraph}>
+              {data.customProfile?.trim() || generateProfileSummary(data)}
+            </Text>
           </View>
         </Section>
 

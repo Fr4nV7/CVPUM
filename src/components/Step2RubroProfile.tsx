@@ -62,7 +62,7 @@ export const Step2RubroProfile: React.FC<Step2Props> = ({ data, onChange }) => {
 
       <div>
         <label htmlFor="targetRole" className="block font-bold mb-1">
-          Puesto al que te postulás (opcional)
+          Puesto al que te postulás
         </label>
         <input
           id="targetRole"
@@ -97,9 +97,25 @@ export const Step2RubroProfile: React.FC<Step2Props> = ({ data, onChange }) => {
         </div>
       </div>
 
-      <div className="border-2 border-black rounded-lg p-4 bg-white">
-        <p className="font-bold text-base mb-1">Así se va a leer tu Perfil Profesional:</p>
-        <p className="text-base leading-snug">{previewProfile}</p>
+      <div className="border-2 border-black rounded-lg p-4 bg-white space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <p className="font-bold text-base">Así se va a leer tu Perfil Profesional:</p>
+          {data.customProfile?.trim() ? (
+            <button
+              type="button"
+              onClick={() => onChange({ customProfile: '' })}
+              className="text-sm font-bold underline"
+            >
+              Usar automático
+            </button>
+          ) : null}
+        </div>
+        <textarea
+          rows={3}
+          value={data.customProfile || previewProfile}
+          onChange={(e) => onChange({ customProfile: e.target.value })}
+          className="w-full p-2 border-2 border-neutral-300 rounded-lg text-base leading-snug bg-white text-black"
+        />
       </div>
     </div>
   );
