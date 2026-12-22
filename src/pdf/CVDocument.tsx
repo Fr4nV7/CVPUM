@@ -4,251 +4,230 @@ import { CVData } from '../types/cv';
 import { generateProfileSummary, normalizeName, normalizePhoneDisplay } from '../utils/formatters';
 import { translateTaskChip } from '../data/mendozaData';
 
+const INK = '#000000';
+const MUTED = '#404040';
+const RULE = '#9A9A9A';
+
 const styles = StyleSheet.create({
   page: {
     fontFamily: 'Helvetica',
     fontSize: 10.5,
-    lineHeight: 1.4,
-    color: '#000000',
+    lineHeight: 1.45,
+    color: INK,
     backgroundColor: '#FFFFFF',
-    paddingTop: 36,
-    paddingBottom: 36,
-    paddingHorizontal: 40,
+    paddingTop: 42,
+    paddingBottom: 42,
+    paddingHorizontal: 46,
   },
   headerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: 14,
-    borderBottomWidth: 1.5,
-    borderBottomColor: '#000000',
-    paddingBottom: 10,
+    alignItems: 'center',
+    paddingBottom: 14,
+    marginBottom: 16,
+    borderBottomWidth: 2,
+    borderBottomColor: INK,
   },
-  headerText: {
-    flex: 1,
-    paddingRight: 12,
-  },
-  name: {
-    fontSize: 18,
-    fontFamily: 'Helvetica-Bold',
-    marginBottom: 4,
-  },
-  contactLine: {
-    fontSize: 10.5,
-    marginBottom: 2,
-  },
+  headerText: { flex: 1, paddingRight: 16 },
+  name: { fontSize: 24, fontFamily: 'Helvetica-Bold', marginBottom: 6, letterSpacing: 0.3 },
+  contactLine: { fontSize: 10.5, color: MUTED, marginBottom: 2 },
+  contactStrong: { fontFamily: 'Helvetica-Bold', color: INK },
   photo: {
-    width: 68,
-    height: 68,
+    width: 84,
+    height: 84,
     objectFit: 'cover',
-    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: RULE,
   },
-  section: {
-    marginBottom: 12,
-  },
+  section: { marginBottom: 14 },
   sectionTitle: {
     fontSize: 13,
     fontFamily: 'Helvetica-Bold',
     borderBottomWidth: 0.75,
-    borderBottomColor: '#999999',
-    paddingBottom: 2,
-    marginBottom: 6,
+    borderBottomColor: RULE,
+    paddingBottom: 3,
+    marginBottom: 7,
+    letterSpacing: 0.6,
   },
-  expBlock: {
-    marginBottom: 8,
-  },
-  expHeader: {
-    fontFamily: 'Helvetica-Bold',
-    fontSize: 10.5,
-  },
-  expMeta: {
-    fontSize: 10,
-    color: '#333333',
-    marginBottom: 3,
-  },
-  bullet: {
-    flexDirection: 'row',
-    marginBottom: 2,
-    paddingLeft: 6,
-  },
-  bulletDot: {
-    width: 10,
-    fontSize: 10.5,
-  },
-  bulletText: {
-    flex: 1,
-    fontSize: 10.5,
-  },
+  paragraph: { textAlign: 'left' },
+  expBlock: { marginBottom: 9 },
+  expTop: { flexDirection: 'row', justifyContent: 'space-between' },
+  expRole: { fontFamily: 'Helvetica-Bold', flex: 1, paddingRight: 8 },
+  expPeriod: { color: MUTED, fontSize: 10 },
+  expPlace: { color: MUTED, marginBottom: 3 },
+  bullet: { flexDirection: 'row', marginBottom: 2.5, paddingLeft: 4 },
+  bulletDot: { width: 12 },
+  bulletText: { flex: 1 },
+  bulletLabel: { fontFamily: 'Helvetica-Bold' },
+  refRow: { marginBottom: 3 },
 });
 
-interface CVDocumentProps {
-  data: CVData;
-}
+const Bullet: React.FC<{ label?: string; text: string }> = ({ label, text }) => (
+  <View style={styles.bullet} wrap={false}>
+    <Text style={styles.bulletDot}>•</Text>
+    <Text style={styles.bulletText}>
+      {label ? <Text style={styles.bulletLabel}>{label}: </Text> : null}
+      {text}
+    </Text>
+  </View>
+);
 
-export const CVDocument: React.FC<CVDocumentProps> = ({ data }) => {
+const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
+  <View style={styles.section}>
+    <Text style={styles.sectionTitle} minPresenceAhead={40}>
+      {title}
+    </Text>
+    {children}
+  </View>
+);
+
+export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
   const displayName = normalizeName(data.fullName) || 'Postulante';
   const displayPhone = normalizePhoneDisplay(data.phone);
-  const profileSummary = generateProfileSummary(data);
-
   const hasFormalExp = !data.noFormalExperience && data.experiences.length > 0;
 
-  // Build "Habilidades y Disponibilidad" bullets
-  const valueBullets: string[] = [];
-  if (data.fullTimeOrRotating === true) {
-    valueBullets.push('Disponibilidad horaria full-time y turnos rotativos.');
-  }
-  if (data.weekendsAvailable === true) {
-    valueBullets.push('Disponibilidad para trabajar fines de semana.');
-  }
-  if (data.hasLicense === true) {
-    valueBullets.push(
-      data.licenseCategory
-        ? `Licencia de conducir vigente (Categoría: ${data.licenseCategory}).`
-        : 'Licencia de conducir vigente.'
-    );
-  }
-  if (data.hasMobility === true) {
-    valueBullets.push(
-      data.mobilityType ? `Movilidad propia (${data.mobilityType}).` : 'Movilidad propia.'
-    );
-  }
-  if (data.hasFoodHandling === true) {
-    valueBullets.push('Curso de Manipulación de Alimentos / Libreta Sanitaria.');
-  }
-  if (data.digitalTools.length > 0) {
-    valueBullets.push(`Herramientas digitales: ${data.digitalTools.join(', ')}.`);
-  }
+  const availability: string[] = [];
+  if (data.fullTimeOrRotating === true) availability.push('Disponibilidad full-time y turnos rotativos');
+  if (data.weekendsAvailable === true) availability.push('Disponibilidad los fines de semana');
 
-  const renderExperienceSection = () => {
+  const extras: string[] = [];
+  if (data.hasLicense === true)
+    extras.push(
+      data.licenseCategory
+        ? `Carnet de conducir (categoría ${data.licenseCategory})`
+        : 'Carnet de conducir'
+    );
+  if (data.hasMobility === true)
+    extras.push(data.mobilityType ? `Movilidad propia (${data.mobilityType})` : 'Movilidad propia');
+  if (data.hasFoodHandling === true) extras.push('Manipulación de alimentos / Libreta sanitaria');
+
+  const skillsBlock = () => {
+    const hasAny =
+      data.strengths.length > 0 ||
+      data.digitalTools.length > 0 ||
+      availability.length > 0 ||
+      extras.length > 0;
+    if (!hasAny) return null;
+    return (
+      <Section title="HABILIDADES Y DISPONIBILIDAD">
+        {data.strengths.map((s) => (
+          <Bullet key={s} text={s} />
+        ))}
+        {data.digitalTools.length > 0 && (
+          <Bullet label="Herramientas digitales" text={data.digitalTools.join(', ')} />
+        )}
+        {availability.map((a) => (
+          <Bullet key={a} text={a} />
+        ))}
+        {extras.map((a) => (
+          <Bullet key={a} text={a} />
+        ))}
+      </Section>
+    );
+  };
+
+  const experienceBlock = () => {
     if (!hasFormalExp) return null;
     return (
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>EXPERIENCIA LABORAL</Text>
+      <Section title="EXPERIENCIA LABORAL">
         {data.experiences.map((exp) => {
           const period =
             exp.startYear || exp.endYear || exp.isCurrent
-              ? `${exp.startYear || '...'} - ${exp.isCurrent ? 'Actualidad' : exp.endYear || '...'}`
+              ? `${exp.startYear || '—'} - ${exp.isCurrent ? 'Actualidad' : exp.endYear || '—'}`
               : '';
-          const translatedTasks = exp.selectedTasks.map((chip) =>
-            translateTaskChip(data.rubro, chip)
-          );
-          if (exp.extraTask.trim()) {
-            translatedTasks.push(exp.extraTask.trim());
-          }
-
+          const tasks = exp.selectedTasks.map((c) => translateTaskChip(data.rubro, c));
+          if (exp.extraTask.trim()) tasks.push(exp.extraTask.trim());
           return (
             <View key={exp.id} style={styles.expBlock}>
-              <Text style={styles.expHeader}>
-                {exp.role || 'Trabajador/a'}
-                {exp.place ? ` — ${exp.place}` : ''}
-              </Text>
-              {period ? <Text style={styles.expMeta}>{period}</Text> : null}
-              {translatedTasks.map((task, idx) => (
-                <View key={idx} style={styles.bullet}>
-                  <Text style={styles.bulletDot}>•</Text>
-                  <Text style={styles.bulletText}>{task}</Text>
-                </View>
+              <View style={styles.expTop} wrap={false}>
+                <Text style={styles.expRole}>{exp.role.trim() || 'Trabajador/a'}</Text>
+                {period ? <Text style={styles.expPeriod}>{period}</Text> : null}
+              </View>
+              {exp.place.trim() ? <Text style={styles.expPlace}>{exp.place.trim()}</Text> : null}
+              {tasks.map((t, i) => (
+                <Bullet key={i} text={t} />
               ))}
             </View>
           );
         })}
-      </View>
+      </Section>
     );
   };
 
-  const renderValueSection = () => {
-    if (valueBullets.length === 0) return null;
-    return (
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>HABILIDADES Y DISPONIBILIDAD</Text>
-        {valueBullets.map((item, idx) => (
-          <View key={idx} style={styles.bullet}>
-            <Text style={styles.bulletDot}>•</Text>
-            <Text style={styles.bulletText}>{item}</Text>
-          </View>
-        ))}
-      </View>
-    );
-  };
-
-  const renderEducationSection = () => (
-    <View style={styles.section}>
-      <Text style={styles.sectionTitle}>ESTUDIOS Y CAPACITACIONES</Text>
-      <View style={styles.bullet}>
-        <Text style={styles.bulletDot}>•</Text>
-        <Text style={styles.bulletText}>
-          Nivel {data.educationLevel} ({data.educationStatus})
-        </Text>
-      </View>
+  const educationBlock = () => (
+    <Section title="ESTUDIOS Y CAPACITACIONES">
+      <Bullet text={`${data.educationLevel} — ${data.educationStatus}`} />
       {data.courses
         .filter((c) => c.name.trim())
-        .map((course) => (
-          <View key={course.id} style={styles.bullet}>
-            <Text style={styles.bulletDot}>•</Text>
-            <Text style={styles.bulletText}>
-              {course.name.trim()}
-              {course.institution.trim() ? ` — ${course.institution.trim()}` : ''}
-            </Text>
-          </View>
+        .map((c) => (
+          <Bullet
+            key={c.id}
+            text={`${c.name.trim()}${c.institution.trim() ? ` — ${c.institution.trim()}` : ''}`}
+          />
         ))}
-    </View>
+    </Section>
   );
 
-  const renderReferenceSection = () => {
+  const referenceBlock = () => {
     if (!data.reference.name.trim()) return null;
+    const r = data.reference;
     return (
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>REFERENCIAS</Text>
-        <Text>
-          {data.reference.name.trim()}
-          {data.reference.relation.trim() ? ` (${data.reference.relation.trim()})` : ''}
-          {data.reference.phone.trim()
-            ? ` — Tel: ${normalizePhoneDisplay(data.reference.phone)}`
-            : ''}
+      <Section title="REFERENCIAS">
+        <Text style={styles.refRow}>
+          <Text style={styles.bulletLabel}>{r.name.trim()}</Text>
+          {r.relation.trim() ? ` (${r.relation.trim()})` : ''}
+          {r.phone.trim() ? ` — Tel: ${normalizePhoneDisplay(r.phone)}` : ''}
         </Text>
-      </View>
+      </Section>
     );
   };
 
   return (
-    <Document title={`CV - ${displayName}`} author={displayName}>
+    <Document title={`CV - ${displayName}`} author={displayName} language="es-AR">
       <Page size="A4" style={styles.page}>
-        {/* Encabezado */}
         <View style={styles.headerRow}>
           <View style={styles.headerText}>
             <Text style={styles.name}>{displayName}</Text>
-            {data.location ? <Text style={styles.contactLine}>{data.location}</Text> : null}
             {displayPhone ? (
-              <Text style={styles.contactLine}>WhatsApp / Tel: {displayPhone}</Text>
+              <Text style={styles.contactLine}>
+                <Text style={styles.contactStrong}>WhatsApp: </Text>
+                {displayPhone}
+              </Text>
             ) : null}
             {data.email.trim() ? (
-              <Text style={styles.contactLine}>Email: {data.email.trim()}</Text>
+              <Text style={styles.contactLine}>
+                <Text style={styles.contactStrong}>Email: </Text>
+                {data.email.trim()}
+              </Text>
+            ) : null}
+            {data.location ? (
+              <Text style={styles.contactLine}>
+                <Text style={styles.contactStrong}>Localidad: </Text>
+                {data.location}
+              </Text>
             ) : null}
           </View>
           {data.photoDataUrl ? <Image src={data.photoDataUrl} style={styles.photo} /> : null}
         </View>
 
-        {/* Perfil Profesional */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>PERFIL PROFESIONAL</Text>
-          <Text>{profileSummary}</Text>
-        </View>
+        <Section title="PERFIL PROFESIONAL">
+          <Text style={styles.paragraph}>{generateProfileSummary(data)}</Text>
+        </Section>
 
-        {/* Orden dinámico según tenga o no experiencia formal */}
         {hasFormalExp ? (
           <>
-            {renderExperienceSection()}
-            {renderEducationSection()}
-            {renderValueSection()}
+            {experienceBlock()}
+            {skillsBlock()}
+            {educationBlock()}
           </>
         ) : (
           <>
-            {renderValueSection()}
-            {renderEducationSection()}
+            {skillsBlock()}
+            {educationBlock()}
           </>
         )}
 
-        {renderReferenceSection()}
+        {referenceBlock()}
       </Page>
     </Document>
   );

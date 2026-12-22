@@ -89,12 +89,12 @@ export const Step3Experience: React.FC<Step3Props> = ({ data, onChange }) => {
               </div>
 
               <div>
-                <label className="block font-bold mb-1">Lugar o "Trabajo independiente / Changas"</label>
+                <label className="block font-bold mb-1">Lugar o "Trabajo independiente / Por cuenta propia"</label>
                 <input
                   type="text"
                   value={exp.place}
                   onChange={(e) => updateExperience(exp.id, { place: e.target.value })}
-                  placeholder="Ej: Almacén Don José / Changas"
+                  placeholder="Ej: Almacén Don José / Por cuenta propia"
                   className="w-full min-h-[52px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black"
                 />
               </div>
@@ -187,7 +187,7 @@ export const Step3Experience: React.FC<Step3Props> = ({ data, onChange }) => {
             onClick={addExperience}
             className="w-full min-h-[56px] px-4 py-3 border-2 border-black bg-white text-black font-extrabold rounded-lg active:bg-neutral-200"
           >
-            + Agregar {data.experiences.length > 0 ? 'otro trabajo' : 'un trabajo o changa'}
+            + Agregar {data.experiences.length > 0 ? 'otro trabajo' : 'un trabajo'}
           </button>
         </div>
       )}

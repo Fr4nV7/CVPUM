@@ -73,7 +73,7 @@ export interface CVData {
 export const INITIAL_CV_DATA: CVData = {
   fullName: '',
   phone: '',
-  location: 'Guaymallén, Mendoza',
+  location: 'Godoy Cruz, Mendoza',
   email: '',
   photoDataUrl: '',
   rubro: 'comercio',

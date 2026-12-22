@@ -40,12 +40,19 @@ export const RUBRO_OPTIONS: RubroOption[] = [
 
 export const STRENGTH_OPTIONS: string[] = [
   'Puntual',
+  'Responsable',
   'Trabajo en equipo',
   'Rápido aprendizaje',
   'Trato cordial',
-  'Responsable',
+  'Honesto/a',
   'Buena presencia',
   'Organizado/a',
+  'Ordenado/a y prolijo/a',
+  'Proactivo/a',
+  'Comprometido/a',
+  'Resistencia al trabajo físico',
+  'Buena comunicación',
+  'Paciencia con las personas',
   'Ganas de progresar',
 ];
 
@@ -55,6 +62,11 @@ export const DIGITAL_TOOLS_OPTIONS: string[] = [
   'Excel básico',
   'Caja registradora',
   'Manejo de redes',
+  'Celular y aplicaciones',
+  'Word / Documentos',
+  'Facturación electrónica',
+  'Posnet / Terminal de cobro',
+  'Google Maps / Apps de reparto',
 ];
 
 export interface TaskChip {
@@ -84,6 +96,18 @@ export const TASK_TRANSLATIONS: Record<RubroId, TaskChip[]> = {
       chip: 'Tomaba pedidos por WhatsApp',
       formal: 'Gestión de pedidos, consultas y ventas por canales digitales.',
     },
+    {
+      chip: 'Atendía por teléfono',
+      formal: 'Atención telefónica, registro de pedidos y resolución de consultas.',
+    },
+    {
+      chip: 'Armaba vidrieras / exhibidores',
+      formal: 'Armado de exhibidores y presentación de productos.',
+    },
+    {
+      chip: 'Hacía inventario',
+      formal: 'Control de inventario y registro de faltantes.',
+    },
   ],
   gastronomia: [
     {
@@ -105,6 +129,18 @@ export const TASK_TRANSLATIONS: Record<RubroId, TaskChip[]> = {
     {
       chip: 'Limpiaba la cocina',
       formal: 'Cumplimiento de normas de higiene, bromatología y orden.',
+    },
+    {
+      chip: 'Armaba pizzas / empanadas',
+      formal: 'Elaboración de productos de panadería y rotisería según receta.',
+    },
+    {
+      chip: 'Atendía la barra',
+      formal: 'Atención de barra, preparación de bebidas y cobro.',
+    },
+    {
+      chip: 'Hacía delivery',
+      formal: 'Preparación y despacho de pedidos para entrega a domicilio.',
     },
   ],
   construccion: [
@@ -128,6 +164,18 @@ export const TASK_TRANSLATIONS: Record<RubroId, TaskChip[]> = {
       chip: 'Plomería o electricidad básica',
       formal: 'Instalaciones y reparaciones básicas de mantenimiento.',
     },
+    {
+      chip: 'Armaba andamios / hormigón',
+      formal: 'Armado de andamios, preparación de hormigón y colado.',
+    },
+    {
+      chip: 'Colocaba pisos / cerámicos',
+      formal: 'Colocación de pisos, revestimientos y cerámicos.',
+    },
+    {
+      chip: 'Herrería o soldadura',
+      formal: 'Tareas de herrería y soldadura básica.',
+    },
   ],
   limpieza: [
     {
@@ -145,6 +193,18 @@ export const TASK_TRANSLATIONS: Record<RubroId, TaskChip[]> = {
     {
       chip: 'Control de productos',
       formal: 'Uso responsable de insumos de limpieza y control de stock.',
+    },
+    {
+      chip: 'Limpieza de vidrios',
+      formal: 'Limpieza de vidrios y superficies en altura con seguridad.',
+    },
+    {
+      chip: 'Limpieza de baños y sanitarios',
+      formal: 'Higiene y desinfección de sanitarios según protocolo.',
+    },
+    {
+      chip: 'Mantenimiento de piletas',
+      formal: 'Mantenimiento y limpieza de piletas.',
     },
   ],
   reparto: [
@@ -164,6 +224,18 @@ export const TASK_TRANSLATIONS: Record<RubroId, TaskChip[]> = {
       chip: 'Conozco las calles de Mendoza',
       formal: 'Amplio conocimiento de recorridos y zonas del Gran Mendoza.',
     },
+    {
+      chip: 'Reparto en moto',
+      formal: 'Reparto en moto cumpliendo tiempos y normas de tránsito.',
+    },
+    {
+      chip: 'Armaba pedidos / depósito',
+      formal: 'Preparación de pedidos y orden de depósito.',
+    },
+    {
+      chip: 'Manejaba camioneta / utilitario',
+      formal: 'Conducción de vehículo utilitario para entregas.',
+    },
   ],
   rural: [
     {
@@ -181,6 +253,18 @@ export const TASK_TRANSLATIONS: Record<RubroId, TaskChip[]> = {
     {
       chip: 'Riego y mantenimiento',
       formal: 'Control de riego, limpieza de acequias y mantenimiento de finca.',
+    },
+    {
+      chip: 'Manejo de tractor',
+      formal: 'Operación de tractor y maquinaria agrícola básica.',
+    },
+    {
+      chip: 'Fumigación / tratamientos',
+      formal: 'Aplicación de tratamientos fitosanitarios con elementos de protección.',
+    },
+    {
+      chip: 'Trabajo en finca / viñedo',
+      formal: 'Tareas generales de finca y viñedo durante toda la temporada.',
     },
   ],
   cuidado: [
@@ -200,6 +284,18 @@ export const TASK_TRANSLATIONS: Record<RubroId, TaskChip[]> = {
       chip: 'Acompañaba a turnos médicos',
       formal: 'Organización de horarios, medicación y acompañamiento a trámites.',
     },
+    {
+      chip: 'Ayuda con higiene personal',
+      formal: 'Asistencia en higiene y cuidado personal con respeto y paciencia.',
+    },
+    {
+      chip: 'Ayuda escolar',
+      formal: 'Apoyo en tareas escolares y rutinas diarias.',
+    },
+    {
+      chip: 'Limpieza del hogar',
+      formal: 'Limpieza y orden del hogar.',
+    },
   ],
   otros: [
     {
@@ -207,8 +303,8 @@ export const TASK_TRANSLATIONS: Record<RubroId, TaskChip[]> = {
       formal: 'Atención cordial al público y resolución de consultas.',
     },
     {
-      chip: 'Trabajos varios / changas',
-      formal: 'Realización de tareas operativas generales con rápida adaptación.',
+      chip: 'Trabajos varios por cuenta propia',
+      formal: 'Realización de tareas operativas generales de forma independiente, con rápida adaptación.',
     },
     {
       chip: 'Carga y orden',
@@ -217,6 +313,18 @@ export const TASK_TRANSLATIONS: Record<RubroId, TaskChip[]> = {
     {
       chip: 'Manejo de dinero',
       formal: 'Cobros, manejo responsable de efectivo y rendición diaria.',
+    },
+    {
+      chip: 'Ventas puerta a puerta',
+      formal: 'Venta directa y trato personalizado con clientes.',
+    },
+    {
+      chip: 'Trabajo en eventos',
+      formal: 'Colaboración en armado, atención y desarmado de eventos.',
+    },
+    {
+      chip: 'Seguridad / control de acceso',
+      formal: 'Control de ingreso, rondas y registro de novedades.',
     },
   ],
 };
