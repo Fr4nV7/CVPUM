@@ -4,62 +4,211 @@ import { CVData } from '../types/cv';
 import { generateProfileSummary, normalizeName, normalizePhoneDisplay } from '../utils/formatters';
 import { translateTaskChip } from '../data/mendozaData';
 
-const INK = '#000000';
-const MUTED = '#404040';
-const RULE = '#9A9A9A';
+const ACCENT = '#1E3A5F';
+const ACCENT_LIGHT = '#EFF6FF';
+const ACCENT_BORDER = '#BFDBFE';
+const INK = '#0F172A';
+const BODY = '#1E293B';
+const MUTED = '#475569';
+const SUBTLE = '#64748B';
+const RULE = '#CBD5E1';
+const SURFACE = '#F8FAFC';
+const TAG_BG = '#F1F5F9';
 
 const styles = StyleSheet.create({
   page: {
     fontFamily: 'Helvetica',
-    fontSize: 10.5,
+    fontSize: 10,
     lineHeight: 1.45,
-    color: INK,
+    color: BODY,
     backgroundColor: '#FFFFFF',
-    paddingTop: 42,
-    paddingBottom: 42,
-    paddingHorizontal: 46,
+    paddingTop: 34,
+    paddingBottom: 38,
+    paddingHorizontal: 42,
+  },
+  topBar: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 6,
+    backgroundColor: ACCENT,
   },
   headerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingBottom: 14,
-    marginBottom: 16,
-    borderBottomWidth: 2,
-    borderBottomColor: INK,
+    marginBottom: 14,
+    borderBottomWidth: 1.5,
+    borderBottomColor: ACCENT,
   },
   headerText: { flex: 1, paddingRight: 16 },
-  name: { fontSize: 24, fontFamily: 'Helvetica-Bold', marginBottom: 6, letterSpacing: 0.3 },
-  contactLine: { fontSize: 10.5, color: MUTED, marginBottom: 2 },
-  contactStrong: { fontFamily: 'Helvetica-Bold', color: INK },
+  name: {
+    fontSize: 23,
+    fontFamily: 'Helvetica-Bold',
+    color: INK,
+    marginBottom: 4,
+    letterSpacing: 0.3,
+  },
+  rubroSubtitle: {
+    fontSize: 10,
+    fontFamily: 'Helvetica-Bold',
+    color: ACCENT,
+    textTransform: 'uppercase',
+    letterSpacing: 0.8,
+    marginBottom: 8,
+  },
+  contactGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+  },
+  contactItem: {
+    fontSize: 9.5,
+    color: MUTED,
+    marginRight: 10,
+    marginBottom: 2,
+  },
+  contactStrong: {
+    fontFamily: 'Helvetica-Bold',
+    color: INK,
+  },
   photo: {
-    width: 84,
-    height: 84,
+    width: 82,
+    height: 82,
     objectFit: 'cover',
-    borderWidth: 1,
+    borderRadius: 8,
+    borderWidth: 1.5,
     borderColor: RULE,
   },
-  section: { marginBottom: 14 },
-  sectionTitle: {
-    fontSize: 13,
-    fontFamily: 'Helvetica-Bold',
-    borderBottomWidth: 0.75,
+  section: { marginBottom: 13 },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderBottomWidth: 1,
     borderBottomColor: RULE,
     paddingBottom: 3,
-    marginBottom: 7,
-    letterSpacing: 0.6,
+    marginBottom: 8,
   },
-  paragraph: { textAlign: 'left' },
-  expBlock: { marginBottom: 9 },
-  expTop: { flexDirection: 'row', justifyContent: 'space-between' },
-  expRole: { fontFamily: 'Helvetica-Bold', flex: 1, paddingRight: 8 },
-  expPeriod: { color: MUTED, fontSize: 10 },
-  expPlace: { color: MUTED, marginBottom: 3 },
-  bullet: { flexDirection: 'row', marginBottom: 2.5, paddingLeft: 4 },
-  bulletDot: { width: 12 },
-  bulletText: { flex: 1 },
-  bulletLabel: { fontFamily: 'Helvetica-Bold' },
-  refRow: { marginBottom: 3 },
+  sectionAccentDot: {
+    width: 4,
+    height: 11,
+    backgroundColor: ACCENT,
+    borderRadius: 1,
+    marginRight: 6,
+  },
+  sectionTitle: {
+    fontSize: 11,
+    fontFamily: 'Helvetica-Bold',
+    color: ACCENT,
+    letterSpacing: 0.9,
+  },
+  profileBox: {
+    backgroundColor: SURFACE,
+    borderLeftWidth: 3,
+    borderLeftColor: ACCENT,
+    paddingVertical: 8,
+    paddingHorizontal: 11,
+    borderRadius: 3,
+  },
+  paragraph: {
+    textAlign: 'left',
+    color: BODY,
+    fontSize: 10,
+    lineHeight: 1.48,
+  },
+  expBlock: {
+    marginBottom: 10,
+    paddingLeft: 8,
+    borderLeftWidth: 1.5,
+    borderLeftColor: '#E2E8F0',
+  },
+  expTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 2,
+  },
+  expRole: {
+    fontFamily: 'Helvetica-Bold',
+    fontSize: 10.5,
+    color: INK,
+    flex: 1,
+    paddingRight: 8,
+  },
+  expPeriodBadge: {
+    backgroundColor: TAG_BG,
+    color: MUTED,
+    fontSize: 8.5,
+    fontFamily: 'Helvetica-Bold',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 3,
+  },
+  expPlace: {
+    color: MUTED,
+    fontSize: 9.5,
+    marginBottom: 4,
+  },
+  bullet: { flexDirection: 'row', marginBottom: 2.5, paddingLeft: 2 },
+  bulletDot: { width: 11, color: ACCENT, fontFamily: 'Helvetica-Bold' },
+  bulletText: { flex: 1, color: BODY },
+  bulletLabel: { fontFamily: 'Helvetica-Bold', color: INK },
+  chipsGroupLabel: {
+    fontSize: 9,
+    fontFamily: 'Helvetica-Bold',
+    color: SUBTLE,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    marginBottom: 4,
+    marginTop: 2,
+  },
+  chipsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 5,
+    marginBottom: 7,
+  },
+  chipPrimary: {
+    backgroundColor: ACCENT_LIGHT,
+    borderWidth: 0.75,
+    borderColor: ACCENT_BORDER,
+    color: ACCENT,
+    fontSize: 9,
+    fontFamily: 'Helvetica-Bold',
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+    borderRadius: 4,
+  },
+  chipNeutral: {
+    backgroundColor: TAG_BG,
+    borderWidth: 0.75,
+    borderColor: '#E2E8F0',
+    color: BODY,
+    fontSize: 9,
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+    borderRadius: 4,
+  },
+  refCard: {
+    backgroundColor: SURFACE,
+    borderWidth: 0.75,
+    borderColor: '#E2E8F0',
+    borderRadius: 4,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+  },
+  refRow: { fontSize: 10, color: BODY },
+  footer: {
+    position: 'absolute',
+    bottom: 16,
+    left: 42,
+    right: 42,
+    textAlign: 'right',
+    fontSize: 8.5,
+    color: SUBTLE,
+  },
 });
 
 const Bullet: React.FC<{ label?: string; text: string }> = ({ label, text }) => (
@@ -74,9 +223,10 @@ const Bullet: React.FC<{ label?: string; text: string }> = ({ label, text }) => 
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <View style={styles.section}>
-    <Text style={styles.sectionTitle} minPresenceAhead={40}>
-      {title}
-    </Text>
+    <View style={styles.sectionHeader} minPresenceAhead={40}>
+      <View style={styles.sectionAccentDot} />
+      <Text style={styles.sectionTitle}>{title}</Text>
+    </View>
     {children}
   </View>
 );
@@ -110,11 +260,29 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
     if (!hasAny) return null;
     return (
       <Section title="HABILIDADES Y DISPONIBILIDAD">
-        {data.strengths.map((s) => (
-          <Bullet key={s} text={s} />
-        ))}
+        {data.strengths.length > 0 && (
+          <View wrap={false}>
+            <Text style={styles.chipsGroupLabel}>Fortalezas</Text>
+            <View style={styles.chipsRow}>
+              {data.strengths.map((s) => (
+                <Text key={s} style={styles.chipPrimary}>
+                  {s}
+                </Text>
+              ))}
+            </View>
+          </View>
+        )}
         {data.digitalTools.length > 0 && (
-          <Bullet label="Herramientas digitales" text={data.digitalTools.join(', ')} />
+          <View wrap={false}>
+            <Text style={styles.chipsGroupLabel}>Herramientas digitales</Text>
+            <View style={styles.chipsRow}>
+              {data.digitalTools.map((tool) => (
+                <Text key={tool} style={styles.chipNeutral}>
+                  {tool}
+                </Text>
+              ))}
+            </View>
+          </View>
         )}
         {availability.map((a) => (
           <Bullet key={a} text={a} />
@@ -141,7 +309,7 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
             <View key={exp.id} style={styles.expBlock}>
               <View style={styles.expTop} wrap={false}>
                 <Text style={styles.expRole}>{exp.role.trim() || 'Trabajador/a'}</Text>
-                {period ? <Text style={styles.expPeriod}>{period}</Text> : null}
+                {period ? <Text style={styles.expPeriodBadge}>{period}</Text> : null}
               </View>
               {exp.place.trim() ? <Text style={styles.expPlace}>{exp.place.trim()}</Text> : null}
               {tasks.map((t, i) => (
@@ -173,11 +341,13 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
     const r = data.reference;
     return (
       <Section title="REFERENCIAS">
-        <Text style={styles.refRow}>
-          <Text style={styles.bulletLabel}>{r.name.trim()}</Text>
-          {r.relation.trim() ? ` (${r.relation.trim()})` : ''}
-          {r.phone.trim() ? ` — Tel: ${normalizePhoneDisplay(r.phone)}` : ''}
-        </Text>
+        <View style={styles.refCard} wrap={false}>
+          <Text style={styles.refRow}>
+            <Text style={styles.bulletLabel}>{r.name.trim()}</Text>
+            {r.relation.trim() ? ` (${r.relation.trim()})` : ''}
+            {r.phone.trim() ? ` — Tel: ${normalizePhoneDisplay(r.phone)}` : ''}
+          </Text>
+        </View>
       </Section>
     );
   };
@@ -185,33 +355,40 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
   return (
     <Document title={`CV - ${displayName}`} author={displayName} language="es-AR">
       <Page size="A4" style={styles.page}>
+        <View style={styles.topBar} fixed />
+
         <View style={styles.headerRow}>
           <View style={styles.headerText}>
             <Text style={styles.name}>{displayName}</Text>
-            {displayPhone ? (
-              <Text style={styles.contactLine}>
-                <Text style={styles.contactStrong}>WhatsApp: </Text>
-                {displayPhone}
-              </Text>
-            ) : null}
-            {data.email.trim() ? (
-              <Text style={styles.contactLine}>
-                <Text style={styles.contactStrong}>Email: </Text>
-                {data.email.trim()}
-              </Text>
-            ) : null}
-            {data.location ? (
-              <Text style={styles.contactLine}>
-                <Text style={styles.contactStrong}>Localidad: </Text>
-                {data.location}
-              </Text>
-            ) : null}
+            {data.rubro ? <Text style={styles.rubroSubtitle}>{data.rubro}</Text> : null}
+            <View style={styles.contactGrid}>
+              {displayPhone ? (
+                <Text style={styles.contactItem}>
+                  <Text style={styles.contactStrong}>WhatsApp: </Text>
+                  {displayPhone}
+                </Text>
+              ) : null}
+              {data.email.trim() ? (
+                <Text style={styles.contactItem}>
+                  <Text style={styles.contactStrong}>Email: </Text>
+                  {data.email.trim()}
+                </Text>
+              ) : null}
+              {data.location ? (
+                <Text style={styles.contactItem}>
+                  <Text style={styles.contactStrong}>Localidad: </Text>
+                  {data.location}
+                </Text>
+              ) : null}
+            </View>
           </View>
           {data.photoDataUrl ? <Image src={data.photoDataUrl} style={styles.photo} /> : null}
         </View>
 
         <Section title="PERFIL PROFESIONAL">
-          <Text style={styles.paragraph}>{generateProfileSummary(data)}</Text>
+          <View style={styles.profileBox}>
+            <Text style={styles.paragraph}>{generateProfileSummary(data)}</Text>
+          </View>
         </Section>
 
         {hasFormalExp ? (
@@ -228,6 +405,14 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
         )}
 
         {referenceBlock()}
+
+        <Text
+          style={styles.footer}
+          fixed
+          render={({ pageNumber, totalPages }) =>
+            totalPages > 1 ? `Página ${pageNumber} de ${totalPages}` : ''
+          }
+        />
       </Page>
     </Document>
   );
