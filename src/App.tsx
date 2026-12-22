@@ -61,7 +61,6 @@ export function App() {
       subtitle={meta.subtitle}
       onBack={handleBack}
       onNext={currentStep < 6 ? handleNext : undefined}
-      showBottomNav={currentStep < 6}
     >
       {currentStep === 1 && <Step1Personal data={cvData} onChange={updateCV} />}
       {currentStep === 2 && <Step2RubroProfile data={cvData} onChange={updateCV} />}
