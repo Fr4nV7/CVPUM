@@ -35,7 +35,7 @@ export const Step4Education: React.FC<Step4Props> = ({ data, onChange }) => {
     <div className="space-y-6">
       <div>
         <p className="font-bold mb-2">Nivel educativo alcanzado:</p>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {LEVELS.map((level) => {
             const selected = data.educationLevel === level;
             return (
@@ -43,7 +43,7 @@ export const Step4Education: React.FC<Step4Props> = ({ data, onChange }) => {
                 key={level}
                 type="button"
                 onClick={() => onChange({ educationLevel: level })}
-                className={`min-h-[52px] px-3 py-2 font-bold border-2 border-black rounded-lg ${
+                className={`min-h-[48px] px-3 py-2 font-bold border-2 border-black rounded-lg text-sm sm:text-base ${
                   selected ? 'bg-black text-white' : 'bg-white text-black'
                 }`}
               >
@@ -57,7 +57,7 @@ export const Step4Education: React.FC<Step4Props> = ({ data, onChange }) => {
 
       <div>
         <p className="font-bold mb-2">Estado:</p>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           {STATUSES.map((status) => {
             const selected = data.educationStatus === status;
             return (
@@ -65,7 +65,7 @@ export const Step4Education: React.FC<Step4Props> = ({ data, onChange }) => {
                 key={status}
                 type="button"
                 onClick={() => onChange({ educationStatus: status })}
-                className={`min-h-[52px] px-2 py-2 font-bold border-2 border-black rounded-lg ${
+                className={`min-h-[48px] px-3 py-2 font-bold border-2 border-black rounded-lg text-sm sm:text-base ${
                   selected ? 'bg-black text-white' : 'bg-white text-black'
                 }`}
               >
