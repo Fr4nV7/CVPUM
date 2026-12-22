@@ -34,7 +34,6 @@ export const WizardLayout: React.FC<WizardLayoutProps> = ({
             <span className="font-bold text-base tracking-tight">
               Paso {currentStep} de {totalSteps}
             </span>
-            <span className="text-sm font-semibold">CV Fácil Mendoza</span>
           </div>
           <div
             className="w-full h-3 bg-white border-2 border-black rounded-full overflow-hidden"

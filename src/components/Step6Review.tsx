@@ -199,6 +199,32 @@ export const Step6Review: React.FC<Step6Props> = ({ data, onGoToStep, onResetAll
         </label>
       </div>
 
+      {/* Mensaje listo para WhatsApp */}
+      <div className="border-2 border-black rounded-lg p-4 space-y-2 bg-neutral-50">
+        <div className="flex items-center justify-between gap-2">
+          <p className="font-extrabold text-sm">Mensaje listo para mandar por WhatsApp:</p>
+          <button
+            type="button"
+            onClick={() => {
+              const nameText = data.fullName.trim() ? data.fullName.trim() : 'Postulante';
+              const roleText = data.targetRole?.trim() ? ` para el puesto de ${data.targetRole.trim()}` : '';
+              const msg = `Hola, buen día. Mi nombre es ${nameText}. Te envío mi currículum para postularme${roleText}. Tengo muchas ganas de trabajar y aprender. ¡Muchas gracias!`;
+              navigator.clipboard?.writeText(msg);
+              setShareMessage('Mensaje copiado. Pegalo en WhatsApp junto con tu PDF.');
+            }}
+            className="px-3 py-1.5 text-sm font-bold border-2 border-black rounded-lg bg-white text-black"
+          >
+            Copiar mensaje
+          </button>
+        </div>
+        <p className="text-sm text-neutral-800">
+          "Hola, buen día. Mi nombre es {data.fullName.trim() || 'Postulante'}. Te envío mi
+          currículum para postularme
+          {data.targetRole?.trim() ? ` para el puesto de ${data.targetRole.trim()}` : ''}. Tengo
+          muchas ganas de trabajar y aprender. ¡Muchas gracias!"
+        </p>
+      </div>
+
       {/* Acciones finales */}
       <div className="space-y-3">
         <button

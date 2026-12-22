@@ -62,6 +62,52 @@ export const Step3Experience: React.FC<Step3Props> = ({ data, onChange }) => {
         Busco mi primer empleo formal
       </button>
 
+      {data.noFormalExperience && (
+        <div className="border-2 border-black rounded-lg p-4 space-y-3">
+          <div>
+            <p className="font-bold text-base">
+              Trabajos independientes, oficios o tareas comunitarias (opcional)
+            </p>
+            <p className="text-sm">
+              Elegí las tareas que ya sabés hacer para sumarlas a tu experiencia:
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {[
+              'Atención al público y ventas',
+              'Limpieza y mantenimiento',
+              'Cuidado de niños o adultos mayores',
+              'Cocina y elaboración de alimentos',
+              'Albañilería, pintura o reparaciones',
+              'Reparto y mensajería',
+              'Colaboración en comedor o club barrial',
+            ].map((task) => {
+              const selected = (data.independentTasks || []).includes(task);
+              return (
+                <button
+                  key={task}
+                  type="button"
+                  onClick={() => {
+                    const current = data.independentTasks || [];
+                    onChange({
+                      independentTasks: selected
+                        ? current.filter((t) => t !== task)
+                        : [...current, task],
+                    });
+                  }}
+                  className={`min-h-[44px] px-3 py-2 font-bold border-2 border-black rounded-lg text-left ${
+                    selected ? 'bg-black text-white' : 'bg-white text-black'
+                  }`}
+                >
+                  {selected ? '✓ ' : ''}
+                  {task}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {!data.noFormalExperience && (
         <div className="space-y-6">
           {data.experiences.map((exp, index) => (

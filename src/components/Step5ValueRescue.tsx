@@ -58,6 +58,35 @@ export const Step5ValueRescue: React.FC<Step5Props> = ({ data, onChange }) => {
         onSelect={(val) => onChange({ fullTimeOrRotating: val })}
       />
 
+      <div className="border-2 border-black rounded-lg p-4">
+        <p className="font-bold mb-2">Turnos en los que podés trabajar</p>
+        <div className="flex flex-wrap gap-2">
+          {['Mañana', 'Tarde', 'Noche'].map((shift) => {
+            const selected = (data.preferredShifts || []).includes(shift);
+            return (
+              <button
+                key={shift}
+                type="button"
+                onClick={() => {
+                  const current = data.preferredShifts || [];
+                  onChange({
+                    preferredShifts: selected
+                      ? current.filter((s) => s !== shift)
+                      : [...current, shift],
+                  });
+                }}
+                className={`min-h-[48px] px-4 py-2 font-bold border-2 border-black rounded-lg ${
+                  selected ? 'bg-black text-white' : 'bg-white text-black'
+                }`}
+              >
+                {selected ? '✓ ' : ''}
+                {shift}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <YesNoQuestion
         question="¿Tenés disponibilidad los fines de semana?"
         value={data.weekendsAvailable}

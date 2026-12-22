@@ -49,6 +49,7 @@ export interface CVData {
   // Paso 1: Datos Personales y Foto
   fullName: string;
   phone: string;
+  altPhone: string;
   location: string;
   email: string;
   ageOrBirth: string;
@@ -66,6 +67,7 @@ export interface CVData {
   // Paso 3: Experiencia Laboral
   noFormalExperience: boolean;
   experiences: WorkExperience[];
+  independentTasks: string[];
 
   // Paso 4: Estudios y Capacitaciones
   educationLevel: EducationLevel;
@@ -77,6 +79,7 @@ export interface CVData {
 
   // Paso 5: Rescate de Valor Oculto
   fullTimeOrRotating: boolean | null;
+  preferredShifts: string[];
   weekendsAvailable: boolean | null;
   immediateStart: boolean | null;
   canTravel: boolean | null;
@@ -93,6 +96,7 @@ export interface CVData {
 export const INITIAL_CV_DATA: CVData = {
   fullName: '',
   phone: '',
+  altPhone: '',
   location: 'Godoy Cruz, Mendoza',
   email: '',
   ageOrBirth: '',
@@ -106,6 +110,7 @@ export const INITIAL_CV_DATA: CVData = {
   customProfile: '',
   noFormalExperience: false,
   experiences: [],
+  independentTasks: [],
   educationLevel: 'Secundario',
   educationStatus: 'Completo',
   educationInstitution: '',
@@ -113,6 +118,7 @@ export const INITIAL_CV_DATA: CVData = {
   courses: [],
   languages: [],
   fullTimeOrRotating: null,
+  preferredShifts: [],
   weekendsAvailable: null,
   immediateStart: null,
   canTravel: null,

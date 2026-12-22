@@ -291,6 +291,8 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
 
   const availability: string[] = [];
   if (data.fullTimeOrRotating === true) availability.push('Disponibilidad full-time y turnos rotativos');
+  if ((data.preferredShifts || []).length > 0)
+    availability.push(`Turnos disponibles: ${(data.preferredShifts || []).join(', ')}`);
   if (data.weekendsAvailable === true) availability.push('Disponibilidad los fines de semana');
   if (data.immediateStart === true) availability.push('Disponibilidad de incorporación inmediata');
   if (data.canTravel === true) availability.push('Disponibilidad para trasladarse / trabajar en otras zonas');
@@ -350,7 +352,17 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
   };
 
   const experienceBlock = () => {
-    if (!hasFormalExp) return null;
+    const indTasks = data.independentTasks || [];
+    if (!hasFormalExp && (!data.noFormalExperience || indTasks.length === 0)) return null;
+    if (!hasFormalExp && data.noFormalExperience && indTasks.length > 0) {
+      return (
+        <LocalSection title="EXPERIENCIA INDEPENDIENTE Y OFICIOS">
+          {indTasks.map((t, i) => (
+            <LocalBullet key={i} text={t} />
+          ))}
+        </LocalSection>
+      );
+    }
     return (
       <LocalSection title="EXPERIENCIA LABORAL">
         {data.experiences.map((exp) => {
@@ -447,6 +459,12 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
                 <Text style={styles.contactItem}>
                   <Text style={styles.contactStrong}>WhatsApp: </Text>
                   {displayPhone}
+                </Text>
+              ) : null}
+              {data.altPhone?.trim() ? (
+                <Text style={styles.contactItem}>
+                  <Text style={styles.contactStrong}>Tel. alt.: </Text>
+                  {normalizePhoneDisplay(data.altPhone)}
                 </Text>
               ) : null}
               {data.email.trim() ? (

@@ -65,6 +65,22 @@ export const Step1Personal: React.FC<Step1Props> = ({ data, onChange }) => {
       </div>
 
       <div>
+        <label htmlFor="altPhone" className="block font-bold mb-1">
+          Teléfono alternativo (opcional)
+        </label>
+        <input
+          id="altPhone"
+          type="tel"
+          inputMode="tel"
+          value={data.altPhone}
+          onChange={(e) => onChange({ altPhone: e.target.value })}
+          onBlur={() => onChange({ altPhone: normalizePhoneDisplay(data.altPhone) })}
+          placeholder="Ej: 261 444 5678 (familiar o contacto)"
+          className="w-full min-h-[52px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black"
+        />
+      </div>
+
+      <div>
         <label htmlFor="location" className="block font-bold mb-1">
           Localidad / Departamento
         </label>
