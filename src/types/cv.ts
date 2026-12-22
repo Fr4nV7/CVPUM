@@ -17,7 +17,9 @@ export interface WorkExperience {
   id: string;
   role: string;
   place: string;
+  startMonth?: string;
   startYear: string;
+  endMonth?: string;
   endYear: string;
   isCurrent: boolean;
   selectedTasks: string[];
@@ -30,7 +32,14 @@ export interface Course {
   institution: string;
 }
 
+export interface LanguageSkill {
+  id: string;
+  language: string;
+  level: string;
+}
+
 export interface Reference {
+  id: string;
   name: string;
   relation: string;
   phone: string;
@@ -42,11 +51,15 @@ export interface CVData {
   phone: string;
   location: string;
   email: string;
+  ageOrBirth: string;
+  dniOrCuil: string;
+  linkedinOrPortfolio: string;
   photoDataUrl: string;
 
   // Paso 2: Rubro y Perfil
   rubro: RubroId;
   customRubro: string;
+  targetRole: string;
   strengths: string[];
 
   // Paso 3: Experiencia Laboral
@@ -56,18 +69,23 @@ export interface CVData {
   // Paso 4: Estudios y Capacitaciones
   educationLevel: EducationLevel;
   educationStatus: EducationStatus;
+  educationInstitution: string;
+  educationYear: string;
   courses: Course[];
+  languages: LanguageSkill[];
 
   // Paso 5: Rescate de Valor Oculto
   fullTimeOrRotating: boolean | null;
   weekendsAvailable: boolean | null;
+  immediateStart: boolean | null;
+  canTravel: boolean | null;
   hasLicense: boolean | null;
   licenseCategory: LicenseCategory | '';
   hasMobility: boolean | null;
   mobilityType: MobilityType | '';
   hasFoodHandling: boolean | null;
   digitalTools: string[];
-  reference: Reference;
+  references: Reference[];
 }
 
 export const INITIAL_CV_DATA: CVData = {
@@ -75,26 +93,31 @@ export const INITIAL_CV_DATA: CVData = {
   phone: '',
   location: 'Godoy Cruz, Mendoza',
   email: '',
+  ageOrBirth: '',
+  dniOrCuil: '',
+  linkedinOrPortfolio: '',
   photoDataUrl: '',
   rubro: 'comercio',
   customRubro: '',
+  targetRole: '',
   strengths: [],
   noFormalExperience: false,
   experiences: [],
   educationLevel: 'Secundario',
   educationStatus: 'Completo',
+  educationInstitution: '',
+  educationYear: '',
   courses: [],
+  languages: [],
   fullTimeOrRotating: null,
   weekendsAvailable: null,
+  immediateStart: null,
+  canTravel: null,
   hasLicense: null,
   licenseCategory: '',
   hasMobility: null,
   mobilityType: '',
   hasFoodHandling: null,
   digitalTools: [],
-  reference: {
-    name: '',
-    relation: '',
-    phone: '',
-  },
+  references: [],
 };

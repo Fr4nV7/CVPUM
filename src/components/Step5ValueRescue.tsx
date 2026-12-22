@@ -64,6 +64,18 @@ export const Step5ValueRescue: React.FC<Step5Props> = ({ data, onChange }) => {
         onSelect={(val) => onChange({ weekendsAvailable: val })}
       />
 
+      <YesNoQuestion
+        question="¿Tenés disponibilidad de incorporación inmediata?"
+        value={data.immediateStart}
+        onSelect={(val) => onChange({ immediateStart: val })}
+      />
+
+      <YesNoQuestion
+        question="¿Podés trasladarte o trabajar en otras zonas?"
+        value={data.canTravel}
+        onSelect={(val) => onChange({ canTravel: val })}
+      />
+
       <div className="space-y-2">
         <YesNoQuestion
           question="¿Tenés carnet de conducir?"
@@ -150,54 +162,112 @@ export const Step5ValueRescue: React.FC<Step5Props> = ({ data, onChange }) => {
         </div>
       </div>
 
-      <div className="border-2 border-black rounded-lg p-4 space-y-3">
-        <p className="font-extrabold">Referencia comprobable (opcional)</p>
-        <p className="text-sm">Alguien que pueda recomendar tu trabajo (ex encargado, cliente).</p>
-        <div>
-          <label className="block font-bold mb-1">Nombre</label>
-          <input
-            type="text"
-            value={data.reference.name}
-            onChange={(e) =>
-              onChange({ reference: { ...data.reference, name: e.target.value } })
-            }
-            placeholder="Ej: Marta Gómez"
-            className="w-full min-h-[52px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black"
-          />
-        </div>
-        <div>
-          <label className="block font-bold mb-1">Relación</label>
-          <input
-            type="text"
-            value={data.reference.relation}
-            onChange={(e) =>
-              onChange({ reference: { ...data.reference, relation: e.target.value } })
-            }
-            placeholder="Ej: Ex encargada / Clienta"
-            className="w-full min-h-[52px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black"
-          />
-        </div>
-        <div>
-          <label className="block font-bold mb-1">Teléfono</label>
-          <input
-            type="tel"
-            inputMode="tel"
-            value={data.reference.phone}
-            onChange={(e) =>
-              onChange({ reference: { ...data.reference, phone: e.target.value } })
-            }
-            onBlur={() =>
+      <div className="border-2 border-black rounded-lg p-4 space-y-4">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <p className="font-extrabold">Referencias comprobables (opcional)</p>
+            <p className="text-sm">Personas que puedan recomendar tu trabajo (ex encargado, cliente).</p>
+          </div>
+          <button
+            type="button"
+            onClick={() =>
               onChange({
-                reference: {
-                  ...data.reference,
-                  phone: normalizePhoneDisplay(data.reference.phone),
-                },
+                references: [
+                  ...data.references,
+                  { id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, name: '', relation: '', phone: '' },
+                ],
               })
             }
-            placeholder="Ej: 261 444 5678"
-            className="w-full min-h-[52px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black"
-          />
+            className="min-h-[44px] px-3 py-2 font-bold border-2 border-black rounded-lg bg-black text-white shrink-0"
+          >
+            + Agregar
+          </button>
         </div>
+
+        {data.references.length === 0 ? (
+          <p className="text-sm text-neutral-600">
+            No agregaste referencias todavía. Tocá "+ Agregar" si querés incluir una o más.
+          </p>
+        ) : (
+          <div className="space-y-4">
+            {data.references.map((ref, idx) => (
+              <div key={ref.id} className="border-2 border-neutral-300 rounded-lg p-3 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-sm">Referencia #{idx + 1}</span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onChange({
+                        references: data.references.filter((item) => item.id !== ref.id),
+                      })
+                    }
+                    className="px-2.5 py-1 text-sm font-bold border-2 border-black rounded-lg bg-white text-black"
+                  >
+                    Quitar
+                  </button>
+                </div>
+                <div>
+                  <label className="block font-bold mb-1">Nombre</label>
+                  <input
+                    type="text"
+                    value={ref.name}
+                    onChange={(e) =>
+                      onChange({
+                        references: data.references.map((item) =>
+                          item.id === ref.id ? { ...item, name: e.target.value } : item
+                        ),
+                      })
+                    }
+                    placeholder="Ej: Marta Gómez"
+                    className="w-full min-h-[52px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold mb-1">Relación</label>
+                  <input
+                    type="text"
+                    value={ref.relation}
+                    onChange={(e) =>
+                      onChange({
+                        references: data.references.map((item) =>
+                          item.id === ref.id ? { ...item, relation: e.target.value } : item
+                        ),
+                      })
+                    }
+                    placeholder="Ej: Ex encargada / Clienta"
+                    className="w-full min-h-[52px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold mb-1">Teléfono</label>
+                  <input
+                    type="tel"
+                    inputMode="tel"
+                    value={ref.phone}
+                    onChange={(e) =>
+                      onChange({
+                        references: data.references.map((item) =>
+                          item.id === ref.id ? { ...item, phone: e.target.value } : item
+                        ),
+                      })
+                    }
+                    onBlur={() =>
+                      onChange({
+                        references: data.references.map((item) =>
+                          item.id === ref.id
+                            ? { ...item, phone: normalizePhoneDisplay(item.phone) }
+                            : item
+                        ),
+                      })
+                    }
+                    placeholder="Ej: 261 444 5678"
+                    className="w-full min-h-[52px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

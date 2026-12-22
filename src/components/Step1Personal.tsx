@@ -99,6 +99,50 @@ export const Step1Personal: React.FC<Step1Props> = ({ data, onChange }) => {
         <p className="text-sm mt-1">Si no tenés email, podés dejarlo vacío.</p>
       </div>
 
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label htmlFor="ageOrBirth" className="block font-bold mb-1">
+            Edad o fecha nac. (opcional)
+          </label>
+          <input
+            id="ageOrBirth"
+            type="text"
+            value={data.ageOrBirth}
+            onChange={(e) => onChange({ ageOrBirth: e.target.value })}
+            placeholder="Ej: 26 años / 14-05-1999"
+            className="w-full min-h-[52px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black"
+          />
+        </div>
+        <div>
+          <label htmlFor="dniOrCuil" className="block font-bold mb-1">
+            DNI o CUIL (opcional)
+          </label>
+          <input
+            id="dniOrCuil"
+            type="text"
+            inputMode="numeric"
+            value={data.dniOrCuil}
+            onChange={(e) => onChange({ dniOrCuil: e.target.value })}
+            placeholder="Ej: 39.456.789"
+            className="w-full min-h-[52px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="linkedinOrPortfolio" className="block font-bold mb-1">
+          LinkedIn o Portfolio (opcional)
+        </label>
+        <input
+          id="linkedinOrPortfolio"
+          type="text"
+          value={data.linkedinOrPortfolio}
+          onChange={(e) => onChange({ linkedinOrPortfolio: e.target.value })}
+          placeholder="Ej: linkedin.com/in/tu-perfil"
+          className="w-full min-h-[52px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black"
+        />
+      </div>
+
       {/* Foto de perfil con recorte 1:1 */}
       <div className="border-2 border-black rounded-lg p-4">
         <p className="font-bold mb-1">Foto de perfil (opcional)</p>

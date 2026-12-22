@@ -112,6 +112,16 @@ export const Step3Experience: React.FC<Step3Props> = ({ data, onChange }) => {
                   />
                 </div>
                 <div>
+                  <label className="block font-bold mb-1">Mes inicio (opc.)</label>
+                  <input
+                    type="text"
+                    value={exp.startMonth || ''}
+                    onChange={(e) => updateExperience(exp.id, { startMonth: e.target.value })}
+                    placeholder="Ej: Ene"
+                    className="w-full min-h-[52px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black"
+                  />
+                </div>
+                <div>
                   <label className="block font-bold mb-1">Año fin</label>
                   <input
                     type="text"
@@ -120,6 +130,17 @@ export const Step3Experience: React.FC<Step3Props> = ({ data, onChange }) => {
                     value={exp.isCurrent ? 'Actualidad' : exp.endYear}
                     onChange={(e) => updateExperience(exp.id, { endYear: e.target.value })}
                     placeholder="Ej: 2024"
+                    className="w-full min-h-[52px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black disabled:opacity-60"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold mb-1">Mes fin (opc.)</label>
+                  <input
+                    type="text"
+                    disabled={exp.isCurrent}
+                    value={exp.isCurrent ? '' : exp.endMonth || ''}
+                    onChange={(e) => updateExperience(exp.id, { endMonth: e.target.value })}
+                    placeholder="Ej: Dic"
                     className="w-full min-h-[52px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black disabled:opacity-60"
                   />
                 </div>

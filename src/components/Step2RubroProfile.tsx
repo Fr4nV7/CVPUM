@@ -61,6 +61,20 @@ export const Step2RubroProfile: React.FC<Step2Props> = ({ data, onChange }) => {
       </div>
 
       <div>
+        <label htmlFor="targetRole" className="block font-bold mb-1">
+          Puesto al que te postulás (opcional)
+        </label>
+        <input
+          id="targetRole"
+          type="text"
+          value={data.targetRole}
+          onChange={(e) => onChange({ targetRole: e.target.value })}
+          placeholder="Ej: Cajero / Repositor, Ayudante de cocina"
+          className="w-full min-h-[52px] px-3 py-2 border-2 border-black rounded-lg bg-white text-black"
+        />
+      </div>
+
+      <div>
         <p className="font-bold mb-1">Elegí 2 o 3 fortalezas tuyas:</p>
         <p className="text-sm mb-3">Seleccionadas: {data.strengths.length} de 3</p>
         <div className="flex flex-wrap gap-2">

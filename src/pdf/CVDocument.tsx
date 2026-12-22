@@ -245,6 +245,8 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
   const availability: string[] = [];
   if (data.fullTimeOrRotating === true) availability.push('Disponibilidad full-time y turnos rotativos');
   if (data.weekendsAvailable === true) availability.push('Disponibilidad los fines de semana');
+  if (data.immediateStart === true) availability.push('Disponibilidad de incorporación inmediata');
+  if (data.canTravel === true) availability.push('Disponibilidad para trasladarse / trabajar en otras zonas');
 
   const extras: string[] = [];
   if (data.hasLicense === true)
@@ -305,10 +307,11 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
     return (
       <Section title="EXPERIENCIA LABORAL">
         {data.experiences.map((exp) => {
-          const period =
-            exp.startYear || exp.endYear || exp.isCurrent
-              ? `${exp.startYear || '—'} - ${exp.isCurrent ? 'Actualidad' : exp.endYear || '—'}`
-              : '';
+          const startStr = [exp.startMonth?.trim(), exp.startYear.trim()].filter(Boolean).join(' ');
+          const endStr = exp.isCurrent
+            ? 'Actualidad'
+            : [exp.endMonth?.trim(), exp.endYear.trim()].filter(Boolean).join(' ');
+          const period = startStr || endStr ? `${startStr || '—'} - ${endStr || '—'}` : '';
           const tasks = exp.selectedTasks.map((c) => translateTaskChip(data.rubro, c));
           if (exp.extraTask.trim()) tasks.push(exp.extraTask.trim());
           return (
@@ -328,32 +331,53 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
     );
   };
 
-  const educationBlock = () => (
-    <Section title="ESTUDIOS Y CAPACITACIONES">
-      <Bullet text={`${data.educationLevel} — ${data.educationStatus}`} />
-      {data.courses
-        .filter((c) => c.name.trim())
-        .map((c) => (
+  const educationBlock = () => {
+    const eduDetails = [
+      `${data.educationLevel} — ${data.educationStatus}`,
+      data.educationInstitution?.trim(),
+      data.educationYear?.trim() ? `(${data.educationYear.trim()})` : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    const validLangs = (data.languages || []).filter((l) => l.language.trim());
+
+    return (
+      <Section title="ESTUDIOS Y CAPACITACIONES">
+        <Bullet text={eduDetails} />
+        {data.courses
+          .filter((c) => c.name.trim())
+          .map((c) => (
+            <Bullet
+              key={c.id}
+              text={`${c.name.trim()}${c.institution.trim() ? ` — ${c.institution.trim()}` : ''}`}
+            />
+          ))}
+        {validLangs.length > 0 && (
           <Bullet
-            key={c.id}
-            text={`${c.name.trim()}${c.institution.trim() ? ` — ${c.institution.trim()}` : ''}`}
+            label="Idiomas"
+            text={validLangs
+              .map((l) => `${l.language.trim()}${l.level.trim() ? ` (${l.level.trim()})` : ''}`)
+              .join(', ')}
           />
-        ))}
-    </Section>
-  );
+        )}
+      </Section>
+    );
+  };
 
   const referenceBlock = () => {
-    if (!data.reference.name.trim()) return null;
-    const r = data.reference;
+    const validRefs = data.references.filter((r) => r.name.trim());
+    if (validRefs.length === 0) return null;
     return (
       <Section title="REFERENCIAS">
-        <View style={styles.refCard} wrap={false}>
-          <Text style={styles.refRow}>
-            <Text style={styles.bulletLabel}>{r.name.trim()}</Text>
-            {r.relation.trim() ? ` (${r.relation.trim()})` : ''}
-            {r.phone.trim() ? ` — Tel: ${normalizePhoneDisplay(r.phone)}` : ''}
-          </Text>
-        </View>
+        {validRefs.map((r) => (
+          <View key={r.id} style={[styles.refCard, { marginBottom: 6 }]} wrap={false}>
+            <Text style={styles.refRow}>
+              <Text style={styles.bulletLabel}>{r.name.trim()}</Text>
+              {r.relation.trim() ? ` (${r.relation.trim()})` : ''}
+              {r.phone.trim() ? ` — Tel: ${normalizePhoneDisplay(r.phone)}` : ''}
+            </Text>
+          </View>
+        ))}
       </Section>
     );
   };
@@ -366,7 +390,11 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
         <View style={styles.headerRow}>
           <View style={styles.headerText}>
             <Text style={styles.name}>{displayName}</Text>
-            {data.rubro ? <Text style={styles.rubroSubtitle}>{data.rubro}</Text> : null}
+            {data.targetRole?.trim() ? (
+              <Text style={styles.rubroSubtitle}>{data.targetRole.trim()}</Text>
+            ) : data.rubro ? (
+              <Text style={styles.rubroSubtitle}>{data.rubro}</Text>
+            ) : null}
             <View style={styles.contactGrid}>
               {displayPhone ? (
                 <Text style={styles.contactItem}>
@@ -384,6 +412,24 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
                 <Text style={styles.contactItem}>
                   <Text style={styles.contactStrong}>Localidad: </Text>
                   {data.location}
+                </Text>
+              ) : null}
+              {data.ageOrBirth?.trim() ? (
+                <Text style={styles.contactItem}>
+                  <Text style={styles.contactStrong}>Edad: </Text>
+                  {data.ageOrBirth.trim()}
+                </Text>
+              ) : null}
+              {data.dniOrCuil?.trim() ? (
+                <Text style={styles.contactItem}>
+                  <Text style={styles.contactStrong}>DNI/CUIL: </Text>
+                  {data.dniOrCuil.trim()}
+                </Text>
+              ) : null}
+              {data.linkedinOrPortfolio?.trim() ? (
+                <Text style={styles.contactItem}>
+                  <Text style={styles.contactStrong}>Perfil: </Text>
+                  {data.linkedinOrPortfolio.trim()}
                 </Text>
               ) : null}
             </View>
