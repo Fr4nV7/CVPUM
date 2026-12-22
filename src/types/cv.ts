@@ -87,6 +87,7 @@ export interface CVData {
   hasFoodHandling: boolean | null;
   digitalTools: string[];
   references: Reference[];
+  templateSeed?: number;
 }
 
 export const INITIAL_CV_DATA: CVData = {
@@ -122,4 +123,5 @@ export const INITIAL_CV_DATA: CVData = {
   hasFoodHandling: null,
   digitalTools: [],
   references: [],
+  templateSeed: Math.floor(Math.random() * 1000),
 };

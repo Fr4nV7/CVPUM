@@ -47,9 +47,26 @@ export function generateProfileSummary(data: CVData): string {
       ? data.customRubro.trim().toLowerCase()
       : rubroOption?.profileTitle || 'servicios generales';
 
-  const expText = data.noFormalExperience || data.experiences.length === 0
-    ? `Persona con gran disposición para aprender y desarrollarse en el área de ${rubroText}, buscando una oportunidad laboral para aportar compromiso desde el primer día.`
-    : `Trabajador/a con experiencia práctica en ${rubroText}, acostumbrado/a al ritmo de trabajo diario y al cumplimiento de objetivos.`;
+  const seed = Math.abs(data.templateSeed ?? 0);
+
+  const noExpIntros = [
+    `Persona con gran disposición para aprender y desarrollarse en el área de ${rubroText}, buscando una oportunidad laboral para aportar compromiso desde el primer día.`,
+    `Con motivación para sumarme a un equipo de trabajo en ${rubroText}. Aprendo rápido y tengo muchas ganas de crecer laboralmente.`,
+    `Busco mi primera oportunidad formal en ${rubroText}, aportando responsabilidad, buena actitud y predisposición para las tareas diarias.`,
+    `Perfil dinámico con interés en desarrollarme dentro de ${rubroText}, cumpliendo con puntualidad y dedicación cada tarea asignada.`,
+  ];
+
+  const expIntros = [
+    `Trabajador/a con experiencia práctica en ${rubroText}, acostumbrado/a al ritmo de trabajo diario y al cumplimiento de objetivos.`,
+    `Cuento con trayectoria laboral en ${rubroText}, desempeñándome con responsabilidad, orden y buena atención en el día a día.`,
+    `Experiencia comprobable en ${rubroText}, con capacidad para adaptarme rápido a las necesidades del puesto y trabajar en equipo.`,
+    `Me desempeño en el rubro de ${rubroText}, priorizando el cumplimiento de horarios, la prolijidad y el trato cordial.`,
+  ];
+
+  const expText =
+    data.noFormalExperience || data.experiences.length === 0
+      ? noExpIntros[seed % noExpIntros.length]
+      : expIntros[seed % expIntros.length];
 
   if (data.strengths.length === 0) {
     return expText;
@@ -65,5 +82,11 @@ export function generateProfileSummary(data: CVData): string {
     joinedStrengths = `${strengthsLower.slice(0, -1).join(', ')} y ${strengthsLower[strengthsLower.length - 1]}`;
   }
 
-  return `${expText} Me destaco por ser ${joinedStrengths}.`;
+  const strengthConnectors = [
+    `Me destaco por ser ${joinedStrengths}.`,
+    `Entre mis principales fortalezas se encuentran ser ${joinedStrengths}.`,
+    `Aporto un perfil ${joinedStrengths}.`,
+  ];
+
+  return `${expText} ${strengthConnectors[seed % strengthConnectors.length]}`;
 }

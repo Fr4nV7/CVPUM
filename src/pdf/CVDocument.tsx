@@ -4,9 +4,24 @@ import { CVData } from '../types/cv';
 import { generateProfileSummary, normalizeName, normalizePhoneDisplay } from '../utils/formatters';
 import { translateTaskChip } from '../data/mendozaData';
 
-const ACCENT = '#1E3A5F';
-const ACCENT_LIGHT = '#EFF6FF';
-const ACCENT_BORDER = '#BFDBFE';
+interface Palette {
+  accent: string;
+  accentLight: string;
+  accentBorder: string;
+}
+
+const PALETTES: Palette[] = [
+  { accent: '#1E3A5F', accentLight: '#EFF6FF', accentBorder: '#BFDBFE' }, // Azul Marino
+  { accent: '#14532D', accentLight: '#F0FDF4', accentBorder: '#BBF7D0' }, // Verde Bosque
+  { accent: '#7F1D1D', accentLight: '#FEF2F2', accentBorder: '#FECACA' }, // Borgoña
+  { accent: '#334155', accentLight: '#F8FAFC', accentBorder: '#CBD5E1' }, // Pizarra
+  { accent: '#312E81', accentLight: '#EEF2FF', accentBorder: '#C7D2FE' }, // Índigo
+  { accent: '#7C2D12', accentLight: '#FFF7ED', accentBorder: '#FED7AA' }, // Terracota
+];
+
+type LayoutVariant = 'classic' | 'modern-band' | 'minimal-circle';
+const LAYOUTS: LayoutVariant[] = ['classic', 'modern-band', 'minimal-circle'];
+
 const INK = '#0F172A';
 const BODY = '#1E293B';
 const MUTED = '#475569';
@@ -15,7 +30,8 @@ const RULE = '#CBD5E1';
 const SURFACE = '#F8FAFC';
 const TAG_BG = '#F1F5F9';
 
-const styles = StyleSheet.create({
+const createStyles = (palette: Palette, layout: LayoutVariant) =>
+  StyleSheet.create({
   page: {
     fontFamily: 'Helvetica',
     fontSize: 10,
@@ -30,8 +46,8 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    height: 6,
-    backgroundColor: ACCENT,
+    height: layout === 'classic' ? 6 : 0,
+    backgroundColor: palette.accent,
   },
   headerRow: {
     flexDirection: 'row',
@@ -39,8 +55,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingBottom: 16,
     marginBottom: 18,
-    borderBottomWidth: 1.5,
-    borderBottomColor: ACCENT,
+    ...(layout === 'modern-band'
+      ? {
+          backgroundColor: palette.accentLight,
+          padding: 14,
+          borderRadius: 6,
+          borderLeftWidth: 4,
+          borderLeftColor: palette.accent,
+        }
+      : {
+          borderBottomWidth: 1.5,
+          borderBottomColor: palette.accent,
+        }),
   },
   headerText: { flex: 1, paddingRight: 16 },
   name: {
@@ -55,7 +81,7 @@ const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 1.3,
     fontFamily: 'Helvetica-Bold',
-    color: ACCENT,
+    color: palette.accent,
     textTransform: 'uppercase',
     letterSpacing: 0.8,
     marginBottom: 10,
@@ -80,7 +106,7 @@ const styles = StyleSheet.create({
     width: 82,
     height: 82,
     objectFit: 'cover',
-    borderRadius: 8,
+    borderRadius: layout === 'minimal-circle' ? 41 : 8,
     borderWidth: 1.5,
     borderColor: RULE,
   },
@@ -96,7 +122,7 @@ const styles = StyleSheet.create({
   sectionAccentDot: {
     width: 4,
     height: 11,
-    backgroundColor: ACCENT,
+    backgroundColor: palette.accent,
     borderRadius: 1,
     marginRight: 7,
   },
@@ -104,13 +130,13 @@ const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 1.2,
     fontFamily: 'Helvetica-Bold',
-    color: ACCENT,
+    color: palette.accent,
     letterSpacing: 0.9,
   },
   profileBox: {
     backgroundColor: SURFACE,
     borderLeftWidth: 3,
-    borderLeftColor: ACCENT,
+    borderLeftColor: palette.accent,
     paddingVertical: 10,
     paddingHorizontal: 12,
     borderRadius: 3,
@@ -158,7 +184,7 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   bullet: { flexDirection: 'row', marginBottom: 4, paddingLeft: 2 },
-  bulletDot: { width: 12, lineHeight: 1.5, color: ACCENT, fontFamily: 'Helvetica-Bold' },
+  bulletDot: { width: 12, lineHeight: 1.5, color: palette.accent, fontFamily: 'Helvetica-Bold' },
   bulletText: { flex: 1, lineHeight: 1.5, color: BODY },
   bulletLabel: { fontFamily: 'Helvetica-Bold', color: INK },
   chipsGroupLabel: {
@@ -177,10 +203,10 @@ const styles = StyleSheet.create({
     marginBottom: 7,
   },
   chipPrimary: {
-    backgroundColor: ACCENT_LIGHT,
+    backgroundColor: palette.accentLight,
     borderWidth: 0.75,
-    borderColor: ACCENT_BORDER,
-    color: ACCENT,
+    borderColor: palette.accentBorder,
+    color: palette.accent,
     fontSize: 9,
     fontFamily: 'Helvetica-Bold',
     paddingHorizontal: 7,
@@ -217,7 +243,13 @@ const styles = StyleSheet.create({
   },
 });
 
-const Bullet: React.FC<{ label?: string; text: string }> = ({ label, text }) => (
+type CVStyles = ReturnType<typeof createStyles>;
+
+const Bullet: React.FC<{ styles: CVStyles; label?: string; text: string }> = ({
+  styles,
+  label,
+  text,
+}) => (
   <View style={styles.bullet} wrap={false}>
     <Text style={styles.bulletDot}>•</Text>
     <Text style={styles.bulletText}>
@@ -227,7 +259,11 @@ const Bullet: React.FC<{ label?: string; text: string }> = ({ label, text }) => 
   </View>
 );
 
-const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
+const Section: React.FC<{ styles: CVStyles; title: string; children: React.ReactNode }> = ({
+  styles,
+  title,
+  children,
+}) => (
   <View style={styles.section}>
     <View style={styles.sectionHeader} minPresenceAhead={40}>
       <View style={styles.sectionAccentDot} />
@@ -238,6 +274,17 @@ const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title
 );
 
 export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
+  const seed = Math.abs(data.templateSeed ?? 0);
+  const palette = PALETTES[seed % PALETTES.length];
+  const layout = LAYOUTS[Math.floor(seed / PALETTES.length) % LAYOUTS.length];
+  const styles = createStyles(palette, layout);
+
+  const LocalBullet: React.FC<{ label?: string; text: string }> = (props) => (
+    <Bullet styles={styles} {...props} />
+  );
+  const LocalSection: React.FC<{ title: string; children: React.ReactNode }> = (props) => (
+    <Section styles={styles} {...props} />
+  );
   const displayName = normalizeName(data.fullName) || 'Postulante';
   const displayPhone = normalizePhoneDisplay(data.phone);
   const hasFormalExp = !data.noFormalExperience && data.experiences.length > 0;
@@ -267,7 +314,7 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
       extras.length > 0;
     if (!hasAny) return null;
     return (
-      <Section title="HABILIDADES Y DISPONIBILIDAD">
+      <LocalSection title="HABILIDADES Y DISPONIBILIDAD">
         {data.strengths.length > 0 && (
           <View wrap={false}>
             <Text style={styles.chipsGroupLabel}>Fortalezas</Text>
@@ -293,19 +340,19 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
           </View>
         )}
         {availability.map((a) => (
-          <Bullet key={a} text={a} />
+          <LocalBullet key={a} text={a} />
         ))}
         {extras.map((a) => (
-          <Bullet key={a} text={a} />
+          <LocalBullet key={a} text={a} />
         ))}
-      </Section>
+      </LocalSection>
     );
   };
 
   const experienceBlock = () => {
     if (!hasFormalExp) return null;
     return (
-      <Section title="EXPERIENCIA LABORAL">
+      <LocalSection title="EXPERIENCIA LABORAL">
         {data.experiences.map((exp) => {
           const startStr = [exp.startMonth?.trim(), exp.startYear.trim()].filter(Boolean).join(' ');
           const endStr = exp.isCurrent
@@ -322,12 +369,12 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
               </View>
               {exp.place.trim() ? <Text style={styles.expPlace}>{exp.place.trim()}</Text> : null}
               {tasks.map((t, i) => (
-                <Bullet key={i} text={t} />
+                <LocalBullet key={i} text={t} />
               ))}
             </View>
           );
         })}
-      </Section>
+      </LocalSection>
     );
   };
 
@@ -342,25 +389,25 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
     const validLangs = (data.languages || []).filter((l) => l.language.trim());
 
     return (
-      <Section title="ESTUDIOS Y CAPACITACIONES">
-        <Bullet text={eduDetails} />
+      <LocalSection title="ESTUDIOS Y CAPACITACIONES">
+        <LocalBullet text={eduDetails} />
         {data.courses
           .filter((c) => c.name.trim())
           .map((c) => (
-            <Bullet
+            <LocalBullet
               key={c.id}
               text={`${c.name.trim()}${c.institution.trim() ? ` — ${c.institution.trim()}` : ''}`}
             />
           ))}
         {validLangs.length > 0 && (
-          <Bullet
+          <LocalBullet
             label="Idiomas"
             text={validLangs
               .map((l) => `${l.language.trim()}${l.level.trim() ? ` (${l.level.trim()})` : ''}`)
               .join(', ')}
           />
         )}
-      </Section>
+      </LocalSection>
     );
   };
 
@@ -368,7 +415,7 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
     const validRefs = data.references.filter((r) => r.name.trim());
     if (validRefs.length === 0) return null;
     return (
-      <Section title="REFERENCIAS">
+      <LocalSection title="REFERENCIAS">
         {validRefs.map((r) => (
           <View key={r.id} style={[styles.refCard, { marginBottom: 6 }]} wrap={false}>
             <Text style={styles.refRow}>
@@ -378,7 +425,7 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
             </Text>
           </View>
         ))}
-      </Section>
+      </LocalSection>
     );
   };
 
@@ -437,13 +484,13 @@ export const CVDocument: React.FC<{ data: CVData }> = ({ data }) => {
           {data.photoDataUrl ? <Image src={data.photoDataUrl} style={styles.photo} /> : null}
         </View>
 
-        <Section title="PERFIL PROFESIONAL">
+        <LocalSection title="PERFIL PROFESIONAL">
           <View style={styles.profileBox}>
             <Text style={styles.paragraph}>
               {data.customProfile?.trim() || generateProfileSummary(data)}
             </Text>
           </View>
-        </Section>
+        </LocalSection>
 
         {hasFormalExp ? (
           <>
